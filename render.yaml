@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: northline-drone-analyst
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn analyst.server:app --host 0.0.0.0 --port $PORT

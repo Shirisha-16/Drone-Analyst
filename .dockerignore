@@ -1,0 +1,7 @@
+.venv
+__pycache__
+.pytest_cache
+.git
+*.db
+data/runtime
+.pytest_cache

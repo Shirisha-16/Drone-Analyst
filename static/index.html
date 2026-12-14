@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northline — Drone Security Analyst</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="pulse"></span>
+      <div>
+        <h1>Northline Logistics Yard</h1>
+        <p>Docked drone security analyst · simulated live patrol</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <nav class="doc-links">
+        <a href="/">Dashboard</a>
+        <a href="/spec">Spec</a>
+        <a href="/report">Report</a>
+      </nav>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+
+  <main class="grid">
+    <aside class="card map-card">
+      <h2>Property waypoints</h2>
+      <svg viewBox="0 0 320 280" class="yard" id="yard" aria-label="Yard map"></svg>
+      <dl class="telem" id="telem"></dl>
+    </aside>
+
+    <section class="card feed-card">
+      <div class="feed-head">
+        <h2>Video stand-in</h2>
+        <div class="controls">
+          <button id="btnPlay">Replay patrol</button>
+          <span id="clock">--:--</span>
+        </div>
+      </div>
+      <div class="viewport" id="viewport">
+        <p class="caption" id="caption">Waiting for ingest…</p>
+        <ul class="chips" id="chips"></ul>
+      </div>
+    </section>
+
+    <aside class="card alert-card">
+      <h2>Alerts</h2>
+      <ol id="alerts"></ol>
+    </aside>
+  </main>
+
+  <section class="card bottom">
+    <nav class="tabs">
+      <button class="on" data-tab="logs">Logs</button>
+      <button data-tab="index">Frame index</button>
+      <button data-tab="ask">Ask the agent</button>
+      <button data-tab="design">Design</button>
+    </nav>
+    <div class="tab on" id="tab-logs">
+      <ul class="log" id="logs"></ul>
+    </div>
+    <div class="tab" id="tab-index">
+      <form id="searchForm">
+        <input name="q" placeholder="FTS query, e.g. hoodie OR backpack" />
+        <input name="label" placeholder="Object, e.g. truck" />
+        <select name="location">
+          <option value="">Any location</option>
+          <option>main_gate</option>
+          <option>garage</option>
+          <option>parking</option>
+          <option>loading_dock</option>
+          <option>perimeter_east</option>
+          <option>drone_dock</option>
+        </select>
+        <button type="submit">Query index</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Zone</th><th>Caption</th><th>Objects</th></tr>
+          </thead>
+          <tbody id="indexBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="tab" id="tab-ask">
+      <div class="ask-row">
+        <button type="button" data-q="What objects were in the video?">Objects?</button>
+        <button type="button" data-q="Show all truck events">Truck events</button>
+        <button type="button" data-q="What happened at midnight?">Midnight</button>
+        <button type="button" data-q="Summarize the patrol">Summary</button>
+      </div>
+      <form id="askForm">
+        <input name="question" placeholder="Ask a follow-up, e.g. Did the Ford F150 enter twice?" />
+        <button type="submit">Ask</button>
+      </form>
+      <article class="answer" id="answer"></article>
+    </div>
+    <div class="tab" id="tab-design">
+      <ol class="flow">
+        <li>Simulator<br /><small>captions + GPS</small></li>
+        <li>Perception<br /><small>VLM stand-in</small></li>
+        <li>Tracker<br /><small>object IDs / visits</small></li>
+        <li>Rules<br /><small>alerts, not LLM</small></li>
+        <li>SQLite FTS<br /><small>time / object / text</small></li>
+        <li>Ask<br /><small>retrieve, then phrase</small></li>
+      </ol>
+      <p class="why">
+        Alerts are Python predicates so midnight loitering is testable.
+        The optional LLM only rewrites answers. Same schema later takes YOLO/VLM
+        frames and Postgres instead of SQLite.
+      </p>
+    </div>
+  </section>
+  <script src="/static/app.js"></script>
+</body>
+</html>
